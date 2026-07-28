@@ -1,0 +1,15 @@
+node_modules/
+next-env.d.ts
+.next/
+out/
+coverage/
+evidence/
+*.tsbuildinfo
+*.log
+# No secret file belongs in this tree. scripts/deploy-gate.mjs refuses to
+# deploy if any of these exist.
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/

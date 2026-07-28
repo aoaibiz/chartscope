@@ -1,0 +1,50 @@
+{
+  "name": "chartscope",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "dev:worker": "wrangler dev",
+    "icon:build": "node scripts/build-icon-assets.mjs",
+    "icon:verify": "node scripts/verify-icon-assets.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run icon:verify && vitest run --config vitest.config.ts --configLoader runner --no-cache",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "browser:install": "playwright install chromium",
+    "browser:test": "node scripts/browser-check.mjs",
+    "browser:test:runtime": "node scripts/worker-check.mjs",
+    "deploy": "node scripts/deploy-gate.mjs member",
+    "d1:migrate": "wrangler d1 migrations apply chartscope_member_db --env member --remote"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "10.8.0",
+    "miniflare": "4.20260722.0",
+    "playwright": "1.61.1",
+    "postcss": "8.5.23",
+    "sharp": "0.35.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.65.0",
+    "undici": "7.28.0",
+    "vitest": "4.1.10",
+    "wrangler": "4.114.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.23",
+      "sharp": "0.35.3"
+    }
+  },
+  "description": "Read the Billboard JAPAN Hot 100 and collect a song's YouTube comments, with your own API key.",
+  "license": "MIT"
+}

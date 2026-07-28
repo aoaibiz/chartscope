@@ -1,0 +1,78 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Copy this file to `wrangler.jsonc` and fill in the four REPLACE_ values.
+  // `wrangler.jsonc` is deliberately NOT in this repository, so your hostname,
+  // your Discord application, and your database id never end up in git.
+  //
+  //   npm run build
+  //   npm run deploy
+
+  "name": "chartscope",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-07-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    // Required. Without it Cloudflare serves static assets without running the
+    // Worker, and every page becomes reachable without signing in.
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chartscope_local_qa",
+      "database_id": "local-qa-only",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "env": {
+    "member": {
+      "name": "chartscope",
+      "routes": [
+        { "pattern": "REPLACE_WITH_YOUR_HOSTNAME", "custom_domain": true }
+      ],
+      "vars": {
+        "CHARTSCOPE_SURFACE": "member",
+        "CHARTSCOPE_PUBLIC_ORIGIN": "https://REPLACE_WITH_YOUR_HOSTNAME",
+        // Your own Discord application's client id. This flow is the implicit
+        // grant, so there is no client secret to configure anywhere.
+        "CHARTSCOPE_DISCORD_CLIENT_ID": "REPLACE_WITH_YOUR_DISCORD_CLIENT_ID",
+        // Admit members of one Discord server. To admit named accounts
+        // instead, drop this and set CHARTSCOPE_ALLOWED_DISCORD_USER_IDS to a
+        // comma-separated list of Discord user ids.
+        "CHARTSCOPE_REQUIRED_GUILD_ID": "REPLACE_WITH_YOUR_DISCORD_GUILD_ID",
+        // Starts closed. Set to "open" when you are ready to let people in.
+        "CHARTSCOPE_MEMBER_ACCESS_MODE": "closed",
+        // Sent to Billboard in the User-Agent so they can reach you. Please
+        // put your own address here, not someone else's.
+        "CHARTSCOPE_CONTACT": "you@example.com"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "chartscope_member_db",
+          "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTH_START_RATE_LIMITER",
+          "namespace_id": "2026072803",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "AUTH_CALLBACK_RATE_LIMITER",
+          "namespace_id": "2026072804",
+          "simple": { "limit": 10, "period": 60 }
+        }
+      ]
+    }
+  }
+}
